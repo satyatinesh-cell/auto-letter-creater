@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automatic Letter Creator</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+padding:20px;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+color:#333;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+input,textarea,select{
+width:100%;
+padding:10px;
+margin-top:5px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+textarea{
+height:80px;
+resize:vertical;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+background:#007bff;
+color:white;
+font-size:16px;
+margin:10px 5px;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+.output{
+margin-top:20px;
+border:2px dashed #999;
+padding:20px;
+background:#fafafa;
+white-space:pre-wrap;
+line-height:1.8;
+}
+
+@media(max-width:700px){
+.grid{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Automatic Letter Creator</h1>
+
+<div class="grid">
+
+<div>
+<label>Sender Name</label>
+<input id="sender">
+
+<label>Sender Address</label>
+<textarea id="saddress"></textarea>
+
+<label>Receiver Name</label>
+<input id="receiver">
+
+<label>Receiver Address</label>
+<textarea id="raddress"></textarea>
+</div>
+
+<div>
+
+<label>Letter Type</label>
+<select id="type">
+<option>Leave Letter</option>
+<option>Job Application</option>
+<option>Complaint Letter</option>
+<option>Permission Letter</option>
+<option>Thank You Letter</option>
+</select>
+
+<label>Subject</label>
+<input id="subject">
+
+<label>Reason / Message</label>
+<textarea id="reason"></textarea>
+
+</div>
+
+</div>
+
+<center>
+<button onclick="generate()">Generate Letter</button>
+<button onclick="copyLetter()">Copy</button>
+<button onclick="window.print()">Print</button>
+</center>
+
+<div id="letter" class="output">
+Generated Letter will appear here...
+</div>
+
+</div>
+
+<script>
+
+function today(){
+return new Date().toLocaleDateString();
+}
+
+function generate(){
+
+let sender=document.getElementById("sender").value;
+let saddress=document.getElementById("saddress").value;
+let receiver=document.getElementById("receiver").value;
+let raddress=document.getElementById("raddress").value;
+let subject=document.getElementById("subject").value;
+let reason=document.getElementById("reason").value;
+let type=document.getElementById("type").value;
+
+let body="";
+
+switch(type){
+
+case "Leave Letter":
+body=`I respectfully request leave because ${reason}. Kindly grant me leave for the mentioned reason.`;
+break;
+
+case "Job Application":
+body=`I wish to apply for the advertised position. ${reason}. I believe my skills and dedication will be valuable to your organization.`;
+break;
+
+case "Complaint Letter":
+body=`I would like to bring to your notice that ${reason}. Kindly resolve this issue at the earliest.`;
+break;
+
+case "Permission Letter":
+body=`I request your permission for ${reason}. Kindly consider my request and grant approval.`;
+break;
+
+case "Thank You Letter":
+body=`I sincerely thank you for ${reason}. Your support and kindness are greatly appreciated.`;
+break;
+
+}
+
+let letter=
+`${sender}
+${saddress}
+
+Date: ${today()}
+
+To,
+${receiver}
+${raddress}
+
+Subject: ${subject}
+
+Dear Sir/Madam,
+
+${body}
+
+Thank you for your time and consideration.
+
+Yours faithfully,
+
+${sender}`;
+
+document.getElementById("letter").innerText=letter;
+
+}
+
+function copyLetter(){
+
+navigator.clipboard.writeText(document.getElementById("letter").innerText);
+
+alert("Letter Copied!");
+
+}
+
+</script>
+
+</body>
+</html>
